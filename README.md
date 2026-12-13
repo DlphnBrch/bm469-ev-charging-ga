@@ -6,6 +6,27 @@ başlayacağı zaman dilimini gösterir. Örneğin `[2, 2, 5]` planında ilk iki
 aynı anda şarja başlar. Her oturum için ayrı bir zaman seçtiğimizden bu bir
 kısıtlı çizelgeleme problemidir.
 
+## Sonuçlar ve proje dosyaları
+
+İlk 25 kaydın 24'ü yarım saatlik başlangıç kuralına uydu. Genetik
+algoritma (GA) bu 24 oturumun **384,650 kWh** enerji hedefini **35 kW**
+sınırı içinde karşıladı. FCFS 22, EDF 23 oturumu tamamlayabildi. Sonraki
+25 kayıtta ise üç yöntem de tüm hedefleri aynı maliyetle karşıladı.
+
+| İncelemek istediğiniz konu | Dosyalar |
+|---|---|
+| Model, yöntem ve bulgular | [Proje raporu (PDF)](docs/BM469_Rapor.pdf) · [Düzenlenebilir rapor (Word)](docs/BM469_Rapor.docx) |
+| Sunum ve canlı gösterim | [Konuşmacı notlu sunum (PowerPoint)](docs/BM469_Sunum.pptx) · [Savunma soruları ve demo](docs/Savunma.md) |
+| Elle yazılan genetik algoritma | [Örnek, sözde kod ve karmaşıklık](docs/Algoritma.md) · [Operatörler](src/ga.py) · [Onarım ve değerlendirme](src/simulation.py) |
+| FCFS, EDF ve GA karşılaştırması | [1–25. kayıtlar](docs/deneyler/karsilastirma_01_25.csv) · [26–50. kayıtlar](docs/deneyler/karsilastirma_26_50.csv) · [Güç ve tarife](docs/deneyler/power_and_tariff.png) |
+| 110 koşunun toplu sonuçları | [Koşul özetleri](docs/deneyler/summary.csv) · [Nesillere göre ölçümler](docs/deneyler/generations.csv) · [Parametreler](docs/deneyler/parameters.png) · [Problem büyüklüğü](docs/deneyler/problem_size.png) |
+
+![24 oturumda referans ayarı ve farklı mutasyon oranlarıyla yakınsama](docs/deneyler/convergence.png)
+
+`docs/deneyler/` raporda kullanılan toplu sonuçları içerir. Komutları
+yeniden çalıştırdığınızda yerel çıktılar `outputs/` altına yazılır.
+Ham veri olmadan da raporu, grafikleri ve tabloları inceleyebilirsiniz.
+
 ## Kurulum ve veri kontrolü
 
 Python 3.10 veya üstüyle proje dizininde bağımlılıkları kurun.
@@ -32,6 +53,8 @@ python -m unittest discover -s tests -v
 tamamını inceler. `--check-data` ile GA çalışmaz ve sonuç dosyası yazılmaz.
 `--offset` temizlenmiş ve geliş zamanına göre sıralanmış kayıtlar üzerinde
 kaç oturum atlanacağını belirtir. Her deneyde aynı aralık tekrar seçilebilir.
+Test komutu veri dosyası yerindeyken 47 testi çalıştırır. Dosya yoksa
+gerçek veri gerektiren 6 test atlanır ve diğer 41 test çalışır.
 
 ## Aşama 1 · Veri ve zaman pencereleri
 
@@ -115,6 +138,9 @@ python run.py
 İlk komut GA çalıştırmadan her aracı en erken başlatan planı ve onarılmış
 halini değerlendirir. İlk 25 kayıttan seçilen 24 oturum için pik güç
 105 kW'tan 35 kW'a iner. Her iki planda enerji hedefi 384,65 kWh'dir.
+Onarımla elde edilen geçerli planın maliyeti 90,52106 birimdir.
+GA aynı enerji ve güç koşullarında 82,96632 birime ulaşarak bu plana
+göre maliyeti %8,35 düşürdü.
 
 İkinci komut FCFS, EDF ve 10 farklı rastgele başlangıçla GA'yı çalıştırır.
 Karşılaştırma tablosu ve grafikler varsayılan olarak `outputs/` klasörüne yazılır.
@@ -335,3 +361,9 @@ yalnızca alt sınıra erişenlerin ilk erişim neslinin ortancasıdır.
 yüzde kaç aştığını gösterir. Bu fark her zaman gerçek optimuma uzaklığı vermez.
 GA içindeki işlemci süresi (`cpu_s`) ve geçen süre (`elapsed_s`) ayrı ölçülür.
 Süreler bilgisayarın yüküne ve eş zamanlı işlem sayısına bağlıdır.
+
+## Veri kaynağı
+
+Lee, Z. J., Li, T. ve Low, S. H. (2019).
+[ACN-Data: Analysis and Applications of an Open EV Charging Dataset](https://doi.org/10.1145/3307772.3328313).
+*Proceedings of the Tenth ACM International Conference on Future Energy Systems*, 139–149.

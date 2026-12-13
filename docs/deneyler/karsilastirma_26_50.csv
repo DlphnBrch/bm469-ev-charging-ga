@@ -1,0 +1,5 @@
+﻿Yöntem,Oturum,Tamamlanan,Hedef (kWh),Aktarılan (kWh),Açık (kWh),Enerji Oranı (%),Pik Güç (kW),Güç İhlali,Zaman İhlali,Maliyet,Fitness,Geçerli,Süre (sn)
+FCFS,25,25,123.949,123.949,0.0,100.0,35.0,0,0,29.1091,29.1091,True,0.00083
+EDF,25,25,123.949,123.949,0.0,100.0,35.0,0,0,29.1091,29.1091,True,0.00054
+GA (En iyi geçerli - Seed 42),25,25,123.949,123.949,0.0,100.0,28.0,0,0,29.1091,29.1091,True,5.6847
+GA (10 Seed Ortalama),25,25,123.949,123.949,0.0,100.0,32.2,0,0,29.1091,29.1091,True,5.67431
