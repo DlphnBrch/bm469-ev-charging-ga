@@ -1,0 +1,10 @@
+# ACN-Data ham kayıtları (oturum ve kullanıcı kimlikleri içerebilir)
+/data/raw/*
+!/data/raw/.gitkeep
+/outputs/
+
+# Yerel Python ortamı
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/

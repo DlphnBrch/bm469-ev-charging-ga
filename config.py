@@ -8,15 +8,15 @@ class ExperimentConfig:
     
     # Sabit şarj gücü (kW) ve otopark toplam güç sınırı (kW)
     charger_power_kw: float = 7.0
-    grid_power_limit_kw: float = 35.0  # Aynı anda en fazla 5 tam güçlü araca denk gelir
+    grid_power_limit_kw: float = 35.0  # Kısa son dilimler dahil aynı anda en çok 5 araç
     
     # Seçilecek oturum sayısı aralığı
     target_session_count: int = 25
     
-    # Ceza katsayıları (kısıt ihlallerini elemek için yüksek tutulur)
+    # Cezalar planların sıralamasını etkiler. Geçerlilik ayrıca denetlenir.
     penalty_unmet_energy: float = 100.0   # Karşılanamayan her kWh için ceza
     penalty_grid_excess: float = 150.0    # Güç sınırını aşan her kW-dilim için ceza
-    penalty_time_window: float = 200.0    # Ayrılış saatini aşan her dilim için ceza
+    penalty_time_window: float = 200.0    # Erken veya geç başlanan her dilim için ceza
     
     # Genetik Algoritma Parametreleri
     population_size: int = 80
