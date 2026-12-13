@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>VoltPlan • Akıllı şarj planlama</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Crect x='0' y='0' width='32' height='32' rx='8' fill='%2328ffdc'/%3E%3Cpath d='M18 3L6 18h8l-1 11 13-16h-9z' fill='%23162127'/%3E%3C/svg%3E">
+<style>/* STYLE */</style>
+</head>
+<body>
+<header><div class="wrap top">
+<a class="brand" href="#genel" aria-label="VoltPlan ana sayfa">
+<svg viewBox="0 0 40 40" width="37" height="37" aria-hidden="true">
+ <defs><linearGradient id="volt" x2=".87" y2="1"><stop stop-color="#b3ff45"/><stop offset=".56" stop-color="#00ffe5"/><stop offset="1" stop-color="#519bff"/></linearGradient></defs>
+ <path d="M3 10 11 2h26v27l-9 9H3Z" fill="url(#volt)"/>
+ <path d="M22 5 8 23h10l-1 12 15-19H21z" fill="#0c0926"/>
+</svg><span>Volt<b>Plan</b></span></a>
+<nav aria-label="Ana menü">
+<a href="#genel" data-icon="grid">Genel bakış</a>
+<a href="#plan" data-icon="timeline">Şarj planı</a>
+<a href="#deneyler" data-icon="flask">Deneyler</a>
+</nav>
+<div class="actions"><span id="source"></span><button id="theme" class="icon" aria-label="Temayı değiştir"></button><button id="about" class="icon" data-icon="help" aria-label="Proje bilgisi" title="Proje bilgisi"></button></div>
+</div></header>
+<main class="wrap">
+<section class="heading"><div><h1 id="title">Şarj optimizasyonu</h1><div id="meta"></div></div>
+<svg class="city" aria-hidden="true" viewBox="0 0 520 134" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="sunset" x2="0" y2="1">
+   <stop stop-color="#fff57e"/><stop offset=".26" stop-color="#ff963b"/><stop offset=".48" stop-color="#ff315f"/><stop offset=".8" stop-color="#ec22ee"/><stop offset="1" stop-color="#6543ff"/>
+  </linearGradient>
+  <linearGradient id="horizon"><stop stop-color="#00eeff"/><stop offset=".36" stop-color="#2e68ff"/><stop offset=".7" stop-color="#cc36ff"/><stop offset="1" stop-color="#ff267a"/></linearGradient>
+  <linearGradient id="paint" x2=".12" y2="1">
+   <stop stop-color="#7847ff"/><stop offset=".26" stop-color="#20275b"/><stop offset=".48" stop-color="#6436ca"/><stop offset=".52" stop-color="#15294d"/><stop offset=".71" stop-color="#09061c"/><stop offset="1" stop-color="#282188"/>
+  </linearGradient>
+  <radialGradient id="glow"><stop stop-color="#ff416f"/><stop offset=".48" stop-color="#e01bab" stop-opacity=".44"/><stop offset="1" stop-color="#4b11fe" stop-opacity="0"/></radialGradient>
+  <pattern id="glass" width="6" height="10" patternUnits="userSpaceOnUse"><path d="M0 0h3v1H0zm0 3h2v1H0z" fill="#9785ff"/></pattern>
+  <clipPath id="stripes"><path d="M209 0h130v43H209zm0 45h130v6H209zm0 9h130v5H209zm0 8h130v4H209zm0 8h130v3H209zm0 7h130v2H209z"/></clipPath>
+  <path id="towers" d="M0 89V70h39V58h15v22h6V66h9V47h9v-4h8v34h7V59h12V31h5v-6h7v9h4v21h12v14h9V48h14v14h13V42h5v-6h9v32h12V55h8v-4h5v23h6V62h12v29H0Z"/>
+  <g id="wheel">
+   <circle r="17" fill="#070519" stroke="#453081" stroke-width="1.3"/><circle r="12" stroke="currentColor" stroke-width="1.5"/>
+   <path d="M0-10 2-2 9-5 4 0 9 5 2 3 0 10-2 3-9 5-4 0-9-5-2-2Z" fill="currentColor" opacity=".65"/>
+   <circle r="3" fill="#16132f" stroke="#eee9ff"/>
+  </g>
+ </defs>
+ <ellipse cx="276" cy="66" rx="192" ry="92" fill="url(#glow)"/>
+ <circle cx="272" cy="65" r="54" fill="url(#sunset)" clip-path="url(#stripes)"/>
+ <path d="M18 86V64h40v-9h18v9h25V49h21v-8h12v18h20V31h10v23h26v-9h8v25h23v-2h8v12h70V66h20V52h10v6h6V37h13v23h17V49h24v14h18V38h13v26h40V51h18v15h35v22" fill="#471175" opacity=".7"/>
+ <g fill="#151039" stroke="#7936db" stroke-width=".85"><use href="#towers"/><use href="#towers" transform="translate(519 -2) scale(-1 1)"/></g>
+ <g fill="url(#glass)" opacity=".55"><use href="#towers"/><use href="#towers" transform="translate(519 -2) scale(-1 1)"/></g>
+ <path d="M0 89h520v44H0" fill="#110924"/>
+ <g stroke="url(#horizon)">
+  <path d="M0 90H520M0 94h520M0 99h520M0 106h520M0 116h520M0 131h520M260 90 18 134m242-44L79 134m181-44L139 134m121-44-60 44m60-44v44m0-44 60 44m-60-44 120 44m-120-44 181 44M260 90l242 44M130 90 0 107M398 90l122 17" stroke-width=".8" opacity=".55"/>
+  <path d="M0 85H137M379 85h141M37 74h41m-6-26v20m34-18V31h5V20m9 19v39m7-11h16v-9m28-10h10m-8 14h8m212-15h13M411 28v-9m4 9v51m22-34h13v22m-9 6h48M353 44V34m13 15v16" stroke-width="1.5"/>
+  <path d="M33 98h88m-64 6h126m167-3h115m-86-22h81M96 81h65M117 113h301" stroke-width="1.4"/>
+ </g>
+ <path d="M117 36v10m19-23h4m35 18v5M89 65h14M390 55v22m-47-38h4m72 26h22m-18-21h17m-5 4h12" stroke="#ff49b7" stroke-width="2"/>
+ <path d="M157 16v7m-3-3h6m212-5v8m-4-4h8M95 39h3m79-11h2m27 11h2m121-14h2m61 7h2m74 17h3" stroke="#abfaff"/>
+ <ellipse cx="265" cy="115" rx="147" ry="12" fill="url(#glow)" opacity=".76"/>
+ <g stroke-linejoin="round">
+  <path d="m146 105-5-7 4-9 11-6 46-8 33-20q7-4 24-4l35 1 43 14 32 3 9 7-1 19-12 8-17 1-8-16-27 3-11 19-82 3-10-16-23 2-7 11-38-1Z" stroke="#a488ff" stroke-width="1.5" fill="url(#paint)"/>
+  <path d="m145 90 44-4 25-8 105-8-28-14-41-1-15 3-29 19-43 6Z" fill="#090b26"/>
+  <path d="m212 76 26-17 11-3 25-1-25 18Z" fill="#203773"/>
+  <path d="m220 74 25-16 18-2-18 14Z" fill="#2786b4" opacity=".7"/>
+  <path d="m251 73 28-18 10 1 10 14Z" fill="#152855"/>
+  <path d="m253 72 24-16m-45 4 12-6 47-1 45 14-36 3-10-14" stroke="#fd76ed" stroke-width="1.4"/>
+  <path d="m183 85 32-8 130-10 23 2 10 7-24 7-42-4-77 8-27-6m26 6 68 5-16 9-52 4" stroke="#9f6bff" stroke-width="1.3"/>
+  <path d="m243 90 58 1-18 6-33 4Z" fill="#1b0b40"/>
+  <path d="m167 89 31-4-10 8-28 2-12-3 4-3Z" fill="#56edff"/>
+  <path d="m146 89 10-6 47-8 33-20 14-3 44 1m-79 24-27 9-39 4m-5 12 33-2m-34 8 34 1m51 0 80-5" stroke="#31ecff" stroke-width="1.9"/>
+  <path d="m141 94 48-5m-44 6H87" stroke="#43fdff" opacity=".7"/>
+  <path d="m148 91 44-3" stroke="#edffff" stroke-width="2.6"/>
+  <path d="m356 78 21-3m-23 25 21-5m-20-24 17-4 4-4h-29l4 4" stroke="#ff2769" stroke-width="3"/>
+  <path d="m373 75 55-2m-98-8 21 1m-85 42 46-4" stroke="#ff65d6" stroke-width="1.5"/>
+  <path d="M180 108q3-27 25-27t22 26m80-6q3-26 24-26t22 26" stroke="#bbadff" stroke-width="1.5" fill="#0a0418"/>
+  <use href="#wheel" transform="translate(204 103) rotate(8) scale(1.04 1.07)" color="#38eeff"/>
+  <use href="#wheel" transform="translate(331 97) rotate(8) scale(1 1.03)" color="#ff54da"/>
+ </g>
+</svg>
+<div class="tools">
+<label class="picker"><span id="cal"></span><select id="group" aria-label="Kayıt grubu"></select><span id="caret"></span></label>
+<button class="btn primary" id="launch" data-icon="play">Yeni simülasyon</button>
+</div></section>
+<div id="messages" aria-live="polite"></div>
+<div id="view"></div>
+<footer><span>BM469 &nbsp; / &nbsp; Genetik Algoritmalar ve Programlama</span><button class="link" id="files" data-icon="folder">Sonuç dosyaları</button></footer>
+</main>
+<dialog id="modal" aria-labelledby="modal-title"><div id="modal-content"></div></dialog>
+<div id="toast" hidden role="status"></div>
+<script type="application/json" id="dataset">/* DATA */</script>
+<script>/* APP */</script>
+</body></html>

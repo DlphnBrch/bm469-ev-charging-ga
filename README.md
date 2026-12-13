@@ -53,8 +53,44 @@ python -m unittest discover -s tests -v
 tamamını inceler. `--check-data` ile GA çalışmaz ve sonuç dosyası yazılmaz.
 `--offset` temizlenmiş ve geliş zamanına göre sıralanmış kayıtlar üzerinde
 kaç oturum atlanacağını belirtir. Her deneyde aynı aralık tekrar seçilebilir.
-Test komutu veri dosyası yerindeyken 47 testi çalıştırır. Dosya yoksa
-gerçek veri gerektiren 6 test atlanır ve diğer 41 test çalışır.
+Test komutu, veri dosyası ve iki kayıt grubunun çıktıları hazırken 51 testi
+çalıştırır. Ham veri ve sonuç dosyaları yoksa 7 test atlanır, 44 test çalışır.
+
+## VoltPlan web arayüzü
+
+Kayıtlı sonuçları tarayıcıda incelemek için proje dizininde çalıştırın.
+
+```powershell
+python web_ui.py
+```
+
+Panel yalnızca bu bilgisayarda [127.0.0.1:8765](http://127.0.0.1:8765/)
+adresinde açılır. Terminali açık tutun. Sunucuyu durdurmak için Ctrl+C kullanın.
+Bağlantı noktası doluysa `python web_ui.py --port 8766` ile başka birini seçin.
+
+İlk kurulumda JSON verisi gereklidir. `outputs/` boşsa `python run.py` ile
+ilk grubun sonuçlarını oluşturun. İkinci grup için
+`python run.py --offset 25 --count 25 --output-dir outputs/26-50` komutunu
+kullanın. İsteğe bağlı parametre deneyleri `python experiments.py --workers 6`
+ile oluşturulur. Komut satırından yeni sonuçlar ürettikten sonra sayfayı yenileyin.
+
+- **Genel bakış** sekmesinde güç eğrilerini ve tarifeyi inceleyin.
+- **Şarj planı** sekmesinde GA, FCFS veya EDF'yi seçin. Herhangi bir oturuma
+  tıklayarak bağlantı, ayrılış ve başlangıç saatlerini karşılaştırın.
+- **Deneyler** sekmesinde tohum sonuçlarını ve varsa yakınsama eğrisini inceleyin.
+- **Yeni simülasyon** ile seçili grupta tek bir GA koşusu başlatın. Deneme,
+  kayıtlı CSV dosyalarını değiştirmez. Sonuçları saklamak için grubu
+  değiştirmeden veya sayfayı yenilemeden önce
+  Şarj planı ve Deneyler sekmelerinden CSV indirin.
+- **Kayıtlı planın ayarlarını yükle** seçeneği, seçili grupta kaydedilen planın
+  tohumunu ve GA parametrelerini forma getirir. **Çalıştır** düğmesine bastığınızda
+  panel yeni planın başlangıç saatleri ile maliyetini kayıtlı planla karşılaştırır.
+  Aynı veri, kod, ortam, parametreler ve tohumla aynı sonucu bekleriz.
+  Geçen süre her çalıştırmada değişebilir.
+
+`python web_ui.py --export outputs/VoltPlan.html` kayıtlı sonuçların çevrimdışı
+kopyasını oluşturur. Bu dosyayı tarayıcıda açarak tablolar ve grafikler üzerinde
+gezinebilirsiniz. Yeni koşu başlatmak için Python sunucusu gereklidir.
 
 ## Aşama 1 · Veri ve zaman pencereleri
 
